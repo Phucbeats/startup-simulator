@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Startup Simulator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cabinet+Grotesk:wght@400;500;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="landing-body">
+  <nav class="top-nav">
+    <div class="brand">STARTUPLAB<span class="brand-dot">.</span></div>
+    <div class="nav-tag">v3.0 — Business Simulation</div>
+  </nav>
+
+  <main class="landing-main">
+    <div class="landing-content">
+      <div class="badge-row">
+        <span class="badge">100 Aktionen</span>
+        <span class="badge">8 Kategorien</span>
+        <span class="badge">Private Equity</span>
+        <span class="badge">Bis €30M+</span>
+      </div>
+      <h1>Vom <em>Garage</em> Startup<br>zum Milliarden-<em>Exit.</em></h1>
+      <p>Triff 100+ strategische Entscheidungen. Finanziere durch Kredite, VCs und Series Rounds. Handle Aktien, investiere in Private Equity — und führe dein Startup zum IPO.</p>
+
+      <div class="form-block">
+        <input type="text" id="startup-name" placeholder="Name deines Startups..." maxlength="30" autocomplete="off" />
+        <button class="btn-found" onclick="starten()">
+          Gründen
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+
+      <div class="feature-grid">
+        <div class="feat">💵 Einnahmen & VC-Runden</div>
+        <div class="feat">👥 Team aufbauen</div>
+        <div class="feat">📣 Marketing & Growth</div>
+        <div class="feat">⚡ Produkt & Tech</div>
+        <div class="feat">🏦 Kredite & Finanzierung</div>
+        <div class="feat">🚀 Globale Expansion</div>
+        <div class="feat">📊 Private Equity</div>
+        <div class="feat">⚠️ Risiko & Spekulation</div>
+      </div>
+    </div>
+
+    <div class="landing-visual">
+      <div class="mock-window">
+        <div class="mock-bar">
+          <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+          <span class="mock-title">Dashboard — Runde 12</span>
+        </div>
+        <div class="mock-stats">
+          <div class="ms"><span class="ms-v">€8,4M</span><span class="ms-l">Kapital</span></div>
+          <div class="ms"><span class="ms-v">24.800</span><span class="ms-l">Nutzer</span></div>
+          <div class="ms"><span class="ms-v">€380k</span><span class="ms-l">Umsatz/Runde</span></div>
+          <div class="ms accent"><span class="ms-v">€52k</span><span class="ms-l">Bewertung</span></div>
+        </div>
+        <svg class="mock-chart" viewBox="0 0 300 80">
+          <defs>
+            <linearGradient id="cg" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#e8a87c" stop-opacity="0.4"/>
+              <stop offset="100%" stop-color="#e8a87c" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <path d="M0,72 L25,68 L50,60 L75,52 L100,44 L125,35 L150,26 L175,18 L200,12 L225,8 L250,5 L275,3 L300,2 L300,80 L0,80Z" fill="url(#cg)"/>
+          <path d="M0,72 L25,68 L50,60 L75,52 L100,44 L125,35 L150,26 L175,18 L200,12 L225,8 L250,5 L275,3 L300,2" fill="none" stroke="#e8a87c" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <div class="mock-log">
+          <div class="ml-row pos">🚀 Series B abgeschlossen: +€8.000.000</div>
+          <div class="ml-row pos">🌍 USA-Launch: +3.000 Nutzer</div>
+          <div class="ml-row neg">⚖️ Klage: -€25.000</div>
+          <div class="ml-row pos">🤖 KI-Feature: +€25.000/Runde</div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    async function starten() {
+      const name = document.getElementById('startup-name').value.trim();
+      if (!name) { document.getElementById('startup-name').focus(); return; }
+      const btn = document.querySelector('.btn-found');
+      btn.textContent = 'Wird gegründet...';
+      btn.disabled = true;
+      const r = await fetch('/api/game/start', {
+        method: 'POST', headers: {'Content-Type':'application/json'},
+        body: JSON.stringify({ name })
+      });
+      const d = await r.json();
+      if (d.success) window.location.href = 'game.html';
+    }
+    document.getElementById('startup-name').addEventListener('keydown', e => { if (e.key === 'Enter') starten(); });
+  </script>
+</body>
+</html>

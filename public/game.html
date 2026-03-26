@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Startup Simulator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cabinet+Grotesk:wght@400;500;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="game-body">
+
+  <nav class="game-nav">
+    <div class="brand">STARTUPLAB<span class="brand-dot">.</span></div>
+    <div class="gnav-center">
+      <span id="nav-name">—</span>
+      <span id="phase-badge" class="phase-badge">Early Stage</span>
+    </div>
+    <div class="gnav-right">Runde <strong id="nav-runde">1</strong><span class="runde-max"> / 15</span></div>
+  </nav>
+
+  <div class="game-shell">
+
+    <!-- STAT BAR -->
+    <div class="stat-bar">
+      <div class="sb-item main">
+        <span class="sb-icon">💰</span>
+        <div><div class="sb-val" id="geld">€50.000</div><div class="sb-lbl">Kapital</div></div>
+      </div>
+      <div class="sb-item">
+        <span class="sb-icon">📦</span>
+        <div><div class="sb-val" id="umsatz">€0</div><div class="sb-lbl">Umsatz/Runde</div></div>
+      </div>
+      <div class="sb-item">
+        <span class="sb-icon">👥</span>
+        <div><div class="sb-val" id="nutzer">0</div><div class="sb-lbl">Nutzer</div></div>
+      </div>
+      <div class="sb-item">
+        <span class="sb-icon">👔</span>
+        <div><div class="sb-val" id="mitarbeiter">0</div><div class="sb-lbl">Mitarbeiter</div></div>
+      </div>
+      <div class="sb-item">
+        <span class="sb-icon">😊</span>
+        <div><div class="sb-val" id="moral">70</div><div class="sb-lbl">Moral</div></div>
+      </div>
+      <div class="sb-item">
+        <span class="sb-icon">📈</span>
+        <div><div class="sb-val" id="wachstum">0%</div><div class="sb-lbl">Wachstum</div></div>
+      </div>
+      <div class="sb-item highlight">
+        <span class="sb-icon">⭐</span>
+        <div><div class="sb-val" id="bewertung">0</div><div class="sb-lbl">Bewertung</div></div>
+      </div>
+    </div>
+
+    <div class="game-grid">
+
+      <!-- LEFT PANEL -->
+      <aside class="left-panel">
+
+        <!-- TABS -->
+        <div class="panel-tabs">
+          <button class="ptab active" onclick="showPanel('charts',this)">📊 Charts</button>
+          <button class="ptab" onclick="showPanel('aktien',this)">📈 Aktien</button>
+          <button class="ptab" onclick="showPanel('portfolio',this)">💼 Portfolio</button>
+          <button class="ptab" onclick="showPanel('log',this)">📋 Log</button>
+        </div>
+
+        <!-- CHARTS -->
+        <div id="panel-charts" class="panel-content active-panel">
+          <div class="chart-ctrl">
+            <button class="ctab active" onclick="wechselChart('geld',this)">Kapital</button>
+            <button class="ctab" onclick="wechselChart('umsatz',this)">Umsatz</button>
+            <button class="ctab" onclick="wechselChart('nutzer',this)">Nutzer</button>
+            <button class="ctab" onclick="wechselChart('bewertung',this)">Bewertung</button>
+          </div>
+          <canvas id="myChart" height="160"></canvas>
+          <div class="mult-info" id="mult-info">Multiplikator: ×1</div>
+        </div>
+
+        <!-- AKTIEN -->
+        <div id="panel-aktien" class="panel-content">
+          <div class="menge-ctrl">
+            Menge:
+            <button class="mq active" onclick="setMenge(1,this)">1</button>
+            <button class="mq" onclick="setMenge(5,this)">5</button>
+            <button class="mq" onclick="setMenge(10,this)">10</button>
+            <button class="mq" onclick="setMenge(50,this)">50</button>
+          </div>
+          <div id="aktien-liste"></div>
+        </div>
+
+        <!-- PORTFOLIO -->
+        <div id="panel-portfolio" class="panel-content">
+          <div class="porto-section">
+            <div class="porto-title">👔 Team</div>
+            <div id="porto-team"></div>
+          </div>
+          <div class="porto-section">
+            <div class="porto-title">📊 Aktienportfolio</div>
+            <div id="porto-aktien"></div>
+          </div>
+          <div class="porto-section">
+            <div class="porto-title">💼 Private Equity</div>
+            <div id="porto-pe"></div>
+          </div>
+        </div>
+
+        <!-- LOG -->
+        <div id="panel-log" class="panel-content">
+          <div id="log-liste" class="log-scroll"></div>
+        </div>
+
+      </aside>
+
+      <!-- MAIN GAME -->
+      <main class="game-main">
+        <div id="event-box" class="event-box hidden"></div>
+
+        <div class="actions-panel">
+          <div class="actions-header">
+            <div class="actions-title">Aktionen <span class="actions-count" id="actions-count"></span></div>
+            <div class="kat-tabs" id="kat-tabs">
+              <button class="ktab active" onclick="filterKat('alle',this)">Alle</button>
+              <button class="ktab" onclick="filterKat('einnahmen',this)">💵 Einnahmen</button>
+              <button class="ktab" onclick="filterKat('team',this)">👥 Team</button>
+              <button class="ktab" onclick="filterKat('marketing',this)">📣 Marketing</button>
+              <button class="ktab" onclick="filterKat('produkt',this)">⚡ Produkt</button>
+              <button class="ktab" onclick="filterKat('finanzen',this)">🏦 Finanzen</button>
+              <button class="ktab" onclick="filterKat('expansion',this)">🚀 Expansion</button>
+              <button class="ktab" onclick="filterKat('pe',this)">📊 Private Equity</button>
+              <button class="ktab" onclick="filterKat('infra',this)">🏢 Infrastruktur</button>
+              <button class="ktab" onclick="filterKat('risiko',this)">⚠️ Risiko</button>
+            </div>
+          </div>
+          <div id="aktionen-liste" class="aktionen-scroll"></div>
+        </div>
+
+        <button class="btn-next" onclick="naechsteRunde()">
+          Runde abschließen
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
+      </main>
+
+    </div>
+  </div>
+
+  <!-- GAMEOVER -->
+  <div id="gameover" class="go-overlay hidden">
+    <div class="go-card">
+      <div class="go-emoji" id="go-emoji">🏆</div>
+      <h2 id="go-titel">Spiel beendet</h2>
+      <p id="go-text"></p>
+      <div class="go-grid" id="go-grid"></div>
+      <button class="btn-found" onclick="window.location.href='index.html'">Neues Spiel</button>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

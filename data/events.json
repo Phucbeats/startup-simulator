@@ -1,0 +1,17 @@
+[
+  {"id":1,"titel":"🚀 Investor meldet sich!","beschreibung":"Angel Investor bietet spontan €30k an.","typ":"positiv","effekt":{"geld":30000,"bewertung":150}},
+  {"id":2,"titel":"😱 Konkurrent kopiert dich","beschreibung":"Großes Unternehmen klaut deine Idee.","typ":"negativ","effekt":{"nutzer":-80,"moral":-10}},
+  {"id":3,"titel":"🔥 Viral auf LinkedIn!","beschreibung":"Post geht durch die Decke — Millionen Impressionen.","typ":"positiv","effekt":{"nutzer":600,"wachstum":35}},
+  {"id":4,"titel":"💥 Server-Ausfall","beschreibung":"8 Stunden down — Nutzer beschweren sich laut.","typ":"negativ","effekt":{"nutzer":-50,"moral":-20}},
+  {"id":5,"titel":"📰 TechCrunch Feature","beschreibung":"Riesiger Artikel über dein Startup.","typ":"positiv","effekt":{"nutzer":800,"bewertung":400}},
+  {"id":6,"titel":"⚖️ Klage eingereicht","beschreibung":"Konkurrent klagt wegen Patent.","typ":"negativ","effekt":{"geld":-25000,"moral":-25}},
+  {"id":7,"titel":"🏆 Startup Award","beschreibung":"Du gewinnst den Deutschen Startup Award!","typ":"positiv","effekt":{"bewertung":500,"nutzer":200,"moral":25}},
+  {"id":8,"titel":"🤝 SAP-Kooperation","beschreibung":"SAP bietet offizielle Partnerschaft an.","typ":"positiv","effekt":{"umsatz":30000,"bewertung":600}},
+  {"id":9,"titel":"👨‍💻 CTO kündigt","beschreibung":"Dein Tech-Lead geht zur Konkurrenz.","typ":"negativ","effekt":{"moral":-35,"wachstum":-20,"umsatz":-10000}},
+  {"id":10,"titel":"💡 Patent genehmigt","beschreibung":"Dein Technologie-Patent ist durch!","typ":"positiv","effekt":{"bewertung":300,"moral":15}},
+  {"id":11,"titel":"📉 Datenleck","beschreibung":"Kundendaten wurden kompromittiert.","typ":"negativ","effekt":{"nutzer":-150,"moral":-30,"geld":-15000}},
+  {"id":12,"titel":"🌟 Y Combinator","beschreibung":"YC zeigt Interesse und lädt zum Interview ein!","typ":"positiv","effekt":{"bewertung":800,"geld":50000}},
+  {"id":13,"titel":"📊 Wirtschaftskrise","beschreibung":"Globale Rezession — alle Märkte eingebrochen.","typ":"negativ","effekt":{"umsatz":-20000,"nutzer":-100,"bewertung":-500}},
+  {"id":14,"titel":"🎯 Google Partnership","beschreibung":"Google will offiziell mit dir kooperieren!","typ":"positiv","effekt":{"nutzer":1500,"bewertung":1000,"umsatz":40000}},
+  {"id":15,"titel":"🔐 Hacker-Angriff","beschreibung":"DDoS-Attacke legt System 24h lahm.","typ":"negativ","effekt":{"geld":-20000,"nutzer":-80,"moral":-20}}
+]

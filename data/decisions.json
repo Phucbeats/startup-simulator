@@ -1,0 +1,112 @@
+[
+  {
+    "id": 1,
+    "phase": "early",
+    "titel": "Wo arbeitest du?",
+    "beschreibung": "Du startest dein Startup. Wo richtest du deinen Arbeitsplatz ein?",
+    "optionen": [
+      { "text": "Von zuhause arbeiten", "kosten": 0, "effekt": { "moral": 5, "wachstum": -5 } },
+      { "text": "Coworking Space mieten", "kosten": 500, "effekt": { "moral": 15, "wachstum": 10 } },
+      { "text": "Eigenes Büro mieten", "kosten": 2000, "effekt": { "moral": 25, "wachstum": 20 } }
+    ]
+  },
+  {
+    "id": 2,
+    "phase": "early",
+    "titel": "Erstes Marketing",
+    "beschreibung": "Wie machst du dein Startup bekannt?",
+    "optionen": [
+      { "text": "Social Media selbst machen", "kosten": 0, "effekt": { "nutzer": 10, "wachstum": 5 } },
+      { "text": "Influencer bezahlen", "kosten": 1000, "effekt": { "nutzer": 50, "wachstum": 20 } },
+      { "text": "Google Ads schalten", "kosten": 3000, "effekt": { "nutzer": 100, "wachstum": 35 } }
+    ]
+  },
+  {
+    "id": 3,
+    "phase": "early",
+    "titel": "Ersten Mitarbeiter einstellen?",
+    "beschreibung": "Du kannst nicht alles alleine machen. Wen stellst du zuerst ein?",
+    "optionen": [
+      { "text": "Niemanden — alles selbst machen", "kosten": 0, "effekt": { "moral": -10, "wachstum": -5 } },
+      { "text": "Werkstudent einstellen", "kosten": 800, "effekt": { "moral": 10, "wachstum": 10 } },
+      { "text": "Erfahrenen Entwickler einstellen", "kosten": 5000, "effekt": { "moral": 20, "wachstum": 30, "umsatz": 2000 } }
+    ]
+  },
+  {
+    "id": 4,
+    "phase": "early",
+    "titel": "Produkt launchen",
+    "beschreibung": "Wann bringst du dein Produkt auf den Markt?",
+    "optionen": [
+      { "text": "Sofort launchen — auch wenn es buggy ist", "kosten": 0, "effekt": { "nutzer": 80, "moral": -5, "wachstum": 15 } },
+      { "text": "Beta-Phase mit 50 Testern", "kosten": 500, "effekt": { "nutzer": 50, "moral": 10, "wachstum": 20 } },
+      { "text": "6 Monate perfektionieren", "kosten": 0, "effekt": { "nutzer": -20, "moral": 5, "wachstum": 5 } }
+    ]
+  },
+  {
+    "id": 5,
+    "phase": "growth",
+    "titel": "Investoren ansprechen",
+    "beschreibung": "Du wächst! Jetzt kommen die ersten Investoren-Anfragen.",
+    "optionen": [
+      { "text": "Kein Investment — bootstrapped bleiben", "kosten": 0, "effekt": { "moral": 15, "wachstum": -10 } },
+      { "text": "Angel Investor (100k für 10%)", "kosten": 0, "effekt": { "geld": 100000, "bewertung": 100, "wachstum": 20 } },
+      { "text": "VC Funding (500k für 25%)", "kosten": 0, "effekt": { "geld": 500000, "bewertung": 300, "wachstum": 50 } }
+    ]
+  },
+  {
+    "id": 6,
+    "phase": "growth",
+    "titel": "Internationalisierung",
+    "beschreibung": "Soll dein Startup international expandieren?",
+    "optionen": [
+      { "text": "Deutschland fokussiert bleiben", "kosten": 0, "effekt": { "moral": 5, "nutzer": 50 } },
+      { "text": "Europa expandieren", "kosten": 10000, "effekt": { "nutzer": 300, "wachstum": 30, "umsatz": 5000 } },
+      { "text": "USA als Zielmarkt", "kosten": 25000, "effekt": { "nutzer": 1000, "wachstum": 60, "umsatz": 15000 } }
+    ]
+  },
+  {
+    "id": 7,
+    "phase": "growth",
+    "titel": "Neues Feature entwickeln",
+    "beschreibung": "Deine Nutzer wollen mehr. Was baust du als nächstes?",
+    "optionen": [
+      { "text": "Mobile App entwickeln", "kosten": 8000, "effekt": { "nutzer": 200, "wachstum": 25, "umsatz": 3000 } },
+      { "text": "KI-Feature einbauen", "kosten": 15000, "effekt": { "nutzer": 150, "wachstum": 40, "bewertung": 100 } },
+      { "text": "API für Entwickler öffnen", "kosten": 5000, "effekt": { "nutzer": 100, "wachstum": 20, "umsatz": 8000 } }
+    ]
+  },
+  {
+    "id": 8,
+    "phase": "growth",
+    "titel": "Preismodell ändern",
+    "beschreibung": "Dein Startup braucht mehr Umsatz. Wie änderst du das Preismodell?",
+    "optionen": [
+      { "text": "Freemium beibehalten", "kosten": 0, "effekt": { "nutzer": 100, "umsatz": 1000 } },
+      { "text": "Subscription einführen (€9/Monat)", "kosten": 2000, "effekt": { "nutzer": -30, "umsatz": 10000, "bewertung": 50 } },
+      { "text": "Enterprise Pakete anbieten", "kosten": 5000, "effekt": { "nutzer": -10, "umsatz": 25000, "bewertung": 150 } }
+    ]
+  },
+  {
+    "id": 9,
+    "phase": "scale",
+    "titel": "IPO vorbereiten",
+    "beschreibung": "Dein Startup ist groß genug für einen Börsengang!",
+    "optionen": [
+      { "text": "Noch 2 Jahre warten", "kosten": 0, "effekt": { "moral": 5, "bewertung": 200 } },
+      { "text": "IPO an der Nasdaq", "kosten": 50000, "effekt": { "geld": 2000000, "bewertung": 1000, "wachstum": 100 } },
+      { "text": "Verkauf an Google/Microsoft", "kosten": 0, "effekt": { "geld": 5000000, "bewertung": 2000 } }
+    ]
+  },
+  {
+    "id": 10,
+    "phase": "scale",
+    "titel": "Hauptquartier bauen",
+    "beschreibung": "Du brauchst ein echtes HQ für dein wachsendes Team.",
+    "optionen": [
+      { "text": "Remote-first bleiben", "kosten": 0, "effekt": { "moral": 20, "wachstum": 10 } },
+      { "text": "Modernes Büro in Berlin", "kosten": 100000, "effekt": { "moral": 30, "wachstum": 20, "bewertung": 100 } },
+      { "text": "Silicon Valley Office eröffnen", "kosten": 500000, "effekt": { "moral": 40, "wachstum": 50, "bewertung": 500 } }
+    ]
+  }
+]
